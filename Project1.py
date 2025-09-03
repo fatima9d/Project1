@@ -51,9 +51,8 @@ class ExpenseManager:
                 next(reader)  
                 loaded_count = 0
                 for row in reader:
-                    if len(row) == 3:  # Make sure row has 3 values
+                    if len(row) == 3:  
                         category, amount, date = row
-                        # Create expense and add to list
                         expense = Expense(category, float(amount), date)
                         self.expenses.append(expense)
                         loaded_count += 1
@@ -72,6 +71,6 @@ while ask == "yes" or ask =="Yes":
     ask = input("do you have more expences: ")
 manager.save_to_csv() 
 manager.category_summary()
-manager.load_from_csv()  # Loads from expenses.csv by default
+manager.load_from_csv()
 print("After loading:", len(manager.expenses), "expenses")
 
